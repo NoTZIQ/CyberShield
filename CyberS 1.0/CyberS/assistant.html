@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' http://127.0.0.1:* https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Triage suspicious messages, inspect destinations, and decide what to do next.">
+  <title>AI assistant | CyberShield</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="console.css"><link rel="stylesheet" href="workspace-product.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script src="workspace.js" defer></script><script type="module" src="assistant.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="index.html"><img src="favicon.svg" width="34" height="34" alt=""><span>CyberShield<small>Phishing workspace</small></span></a>
+    <nav aria-label="Main navigation"><a href="dashboard.html"><span aria-hidden="true" data-icon="grid"></span><span>Dashboard</span></a>
+<a href="analyzer.html"><span aria-hidden="true" data-icon="mail"></span><span>Phishing scanner</span></a>
+<a href="inspector.html"><span aria-hidden="true" data-icon="link"></span><span>URL analyzer</span></a>
+<a href="headers.html"><span aria-hidden="true" data-icon="mail"></span><span>Email analyzer</span></a>
+<a href="intelligence.html"><span aria-hidden="true" data-icon="radar"></span><span>Threat intelligence</span></a>
+<a href="history.html"><span aria-hidden="true" data-icon="clock"></span><span>Scan history</span></a>
+<a href="academy.html"><span aria-hidden="true" data-icon="book"></span><span>Security academy</span></a>
+<a href="reports.html"><span aria-hidden="true" data-icon="file"></span><span>Reports</span></a>
+<a href="settings.html"><span aria-hidden="true" data-icon="settings"></span><span>Settings</span></a>
+<a href="methodology.html"><span aria-hidden="true" data-icon="info"></span><span>About</span></a>
+<a href="response.html"><span aria-hidden="true" data-icon="flag"></span><span>Response guide</span></a>
+<a href="assistant.html" aria-current="page"><span aria-hidden="true" data-icon="spark"></span><span>CyberShield AI</span></a>
+<a href="toolkit.html"><span aria-hidden="true" data-icon="tool"></span><span>Security toolkit</span></a></nav>
+    <p class="sidebar-status"><span></span> Local analysis</p>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="page-header"><p class="product-kicker">DEFENSIVE COPILOT</p><h1>CyberShield AI</h1><p>Explain scan evidence and work through defensive questions with a model you choose.</p></header>
+    <div class="ai-layout">
+      <aside class="ai-sidebar" aria-label="AI workspace controls">
+        <details class="card ai-panel" open><summary>Provider and model</summary>
+          <label for="ai-provider">Provider</label><select id="ai-provider"><option value="browser">Browser AI · WebLLM</option><option value="ollama">Local AI · Ollama</option><option value="cloud">Cloud AI · OpenAI proxy</option></select>
+          <div id="ai-port-label" hidden><label for="ai-port">Ollama loopback port</label><input id="ai-port" type="number" value="11434" min="1024" max="65535"></div>
+          <button id="ai-check" type="button" class="button secondary">Check provider</button>
+          <label for="ai-model">Model</label><select id="ai-model"></select>
+          <label for="ai-language">Response language</label><select id="ai-language"><option value="en">English</option><option value="ar">العربية</option></select>
+          <label for="ai-depth">Detail</label><select id="ai-depth"><option value="beginner">Beginner</option><option value="expert">Expert</option></select>
+          <div class="actions"><button id="ai-persist" type="button" class="button secondary">Save provider settings</button><a href="methodology.html#ai-setup">Setup help</a></div>
+        </details>
+        <section class="card ai-panel"><h2>Conversations</h2>
+          <label for="ai-search">Search conversations</label><input id="ai-search" type="search">
+          <div class="ai-sessions" id="ai-sessions"></div>
+          <div class="actions"><button id="ai-new" type="button" class="button secondary">New</button><button id="ai-delete" type="button" class="button secondary">Delete</button></div>
+          <label class="check ai-privacy"><input id="ai-remember" type="checkbox"> Keep conversations on this device</label>
+        </section>
+      </aside>
+      <section class="card ai-panel" aria-label="Assistant conversation">
+        <div id="ai-status" class="ai-status" role="status"><span class="ai-orb" aria-hidden="true"></span><span id="ai-status-text"></span></div>
+        <progress id="ai-progress" class="ai-progress" aria-label="Model loading progress" max="1" hidden></progress>
+        <label for="ai-title">Conversation name</label><input id="ai-title" maxlength="70">
+        <div class="ai-log" id="ai-log" aria-label="Conversation messages"></div>
+        <details id="ai-evidence" hidden><summary>Review redacted scan evidence</summary><pre></pre><label class="check"><input id="ai-attach" type="checkbox"> Include this evidence in my next message</label></details>
+        <form id="ai-form">
+          <label for="ai-prompt">Message</label><textarea id="ai-prompt" rows="4" maxlength="7000" dir="auto" placeholder="Ask a defensive security question"></textarea>
+          <label for="ai-file">Load a text file into your draft</label><input id="ai-file" type="file" accept=".txt,.eml,.log,.md">
+          <label id="ai-consent-label" class="check ai-privacy" hidden><input id="ai-consent" type="checkbox"> Send this message and recent conversation context to OpenAI</label>
+          <div class="actions"><button id="ai-send" class="button">Send</button><button id="ai-stop" type="button" class="button secondary">Stop</button><button id="ai-retry" type="button" class="button secondary">Regenerate</button><button id="ai-suggestion" type="button" class="button secondary">Use an example</button></div>
+        </form>
+        <p>Browser models may download large files. For offline rules, use the <a class="text-link" href="analyzer.html">phishing scanner</a>.</p>
+      </section>
+    </div>
+    <footer>CyberShield · Defensive security workspace</footer></main></body></html>

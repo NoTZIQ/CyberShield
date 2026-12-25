@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <defs>
+    <radialGradient id="halo"><stop stop-color="#3B82F6" stop-opacity=".42"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="shell" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#22D3EE"/><stop offset=".48" stop-color="#3B82F6"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+  </defs>
+  <circle cx="180" cy="180" r="176" fill="url(#halo)"/>
+  <g stroke="#6EA8FF" opacity=".45"><circle cx="180" cy="180" r="145"/><circle cx="180" cy="180" r="121" stroke-dasharray="3 8"/><path d="M180 19v30m0 262v30M19 180h30m262 0h30M65 65l25 25m180 180 25 25M295 65l-25 25M90 270l-25 25"/></g>
+  <g fill="#91ECFF"><circle cx="65" cy="65" r="4"/><circle cx="325" cy="180" r="4"/><circle cx="180" cy="325" r="4"/><circle cx="36" cy="180" r="3"/></g>
+  <path d="M180 75 258 104v69c0 56-36 91-78 111-42-20-78-55-78-111v-69z" fill="#0D233F" stroke="url(#shell)" stroke-width="5"/>
+  <path d="M180 91 242 115v58c0 44-28 75-62 93-34-18-62-49-62-93v-58z" fill="#122F51" stroke="#3B82F6" stroke-width="1.5"/>
+  <path d="m145 177 25 25 48-54" stroke="#B4F6FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

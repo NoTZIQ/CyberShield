@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Triage suspicious messages, inspect destinations, and decide what to do next.">
+  <title>Security toolkit | CyberShield</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="console.css"><link rel="stylesheet" href="workspace-product.css">
+  <script src="security.js" defer></script>
+  <script src="workspace.js" defer></script><script src="toolkit.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="index.html"><img src="favicon.svg" width="34" height="34" alt=""><span>CyberShield<small>Phishing workspace</small></span></a>
+    <nav aria-label="Main navigation"><a href="dashboard.html"><span aria-hidden="true" data-icon="grid"></span><span>Dashboard</span></a>
+<a href="analyzer.html"><span aria-hidden="true" data-icon="mail"></span><span>Phishing scanner</span></a>
+<a href="inspector.html"><span aria-hidden="true" data-icon="link"></span><span>URL analyzer</span></a>
+<a href="headers.html"><span aria-hidden="true" data-icon="mail"></span><span>Email analyzer</span></a>
+<a href="intelligence.html"><span aria-hidden="true" data-icon="radar"></span><span>Threat intelligence</span></a>
+<a href="history.html"><span aria-hidden="true" data-icon="clock"></span><span>Scan history</span></a>
+<a href="academy.html"><span aria-hidden="true" data-icon="book"></span><span>Security academy</span></a>
+<a href="reports.html"><span aria-hidden="true" data-icon="file"></span><span>Reports</span></a>
+<a href="settings.html"><span aria-hidden="true" data-icon="settings"></span><span>Settings</span></a>
+<a href="methodology.html"><span aria-hidden="true" data-icon="info"></span><span>About</span></a>
+<a href="response.html"><span aria-hidden="true" data-icon="flag"></span><span>Response guide</span></a>
+<a href="assistant.html"><span aria-hidden="true" data-icon="spark"></span><span>CyberShield AI</span></a>
+<a href="toolkit.html" aria-current="page"><span aria-hidden="true" data-icon="tool"></span><span>Security toolkit</span></a></nav>
+    <p class="sidebar-status"><span></span> Local analysis</p>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="page-header"><p class="product-kicker">LOCAL UTILITIES</p><h1>Security toolkit</h1><p>Inspect and transform text in this browser. Toolkit inputs stay out of scan history.</p></header>
+    <div class="workbench">
+      <section class="card"><h2>Tool input</h2><form id="tool-form">
+        <label for="tool-mode">Utility</label><select id="tool-mode">
+          <option value="password-check">Password strength review</option><option value="password-generate">Secure password generator</option>
+          <option value="url-decode">URL decoder</option><option value="base64-encode">Base64 encoder</option><option value="base64-decode">Base64 decoder</option>
+          <option value="sha256">SHA-256 text hash</option><option value="json">JSON formatter</option><option value="email">Email header parser</option>
+          <option value="domain">Domain structure analyzer</option><option value="ip">IP format analyzer</option><option value="checklist">Incident checklist</option>
+        </select>
+        <label for="tool-input" id="tool-label">Input</label><textarea id="tool-input" rows="8" maxlength="10000" required spellcheck="false" autocomplete="off"></textarea>
+        <button class="button">Run utility</button>
+      </form></section>
+      <section class="card"><h2>Output</h2><p id="tool-status" role="status"></p><pre id="tool-output" class="tool-output" tabindex="0"></pre><button type="button" id="tool-copy" class="button secondary" disabled>Copy output</button></section>
+    </div>
+    <footer>CyberShield · Defensive security workspace</footer></main></body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Paste the message you received. CyberShield will show which signals contributed to the assessment.">
+  <title>Message analysis | CyberShield</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="console.css"><link rel="stylesheet" href="workspace-product.css">
+  <script src="security.js" defer></script>
+  <script src="workspace.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="index.html"><img src="favicon.svg" width="34" height="34" alt=""><span>CyberShield<small>Phishing workspace</small></span></a>
+    <nav aria-label="Main navigation"><a href="dashboard.html"><span aria-hidden="true" data-icon="grid"></span><span>Dashboard</span></a>
+<a href="analyzer.html" aria-current="page"><span aria-hidden="true" data-icon="mail"></span><span>Phishing scanner</span></a>
+<a href="inspector.html"><span aria-hidden="true" data-icon="link"></span><span>URL analyzer</span></a>
+<a href="headers.html"><span aria-hidden="true" data-icon="mail"></span><span>Email analyzer</span></a>
+<a href="intelligence.html"><span aria-hidden="true" data-icon="radar"></span><span>Threat intelligence</span></a>
+<a href="history.html"><span aria-hidden="true" data-icon="clock"></span><span>Scan history</span></a>
+<a href="academy.html"><span aria-hidden="true" data-icon="book"></span><span>Security academy</span></a>
+<a href="reports.html"><span aria-hidden="true" data-icon="file"></span><span>Reports</span></a>
+<a href="settings.html"><span aria-hidden="true" data-icon="settings"></span><span>Settings</span></a>
+<a href="methodology.html"><span aria-hidden="true" data-icon="info"></span><span>About</span></a>
+<a href="response.html"><span aria-hidden="true" data-icon="flag"></span><span>Response guide</span></a>
+<a href="assistant.html"><span aria-hidden="true" data-icon="spark"></span><span>CyberShield AI</span></a>
+<a href="toolkit.html"><span aria-hidden="true" data-icon="tool"></span><span>Security toolkit</span></a></nav>
+    <p class="sidebar-status"><span></span> Local analysis</p>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="page-header"><h1>Message analysis</h1><p>Paste the message you received. CyberShield will show which signals contributed to the assessment.</p></header>
+    <div class="workbench"><section class="card"><h2>Message input</h2><form id="message-form"><label for="message">Message text</label><textarea id="message" rows="12" maxlength="10000" required placeholder="Paste an email, text message, or chat here"></textarea><label class="upload" data-upload for="scan-file">Drop a .txt or .eml file here or choose a file<input type="file" id="scan-file" accept=".txt,.eml" data-target="message"></label><label class="check"><input type="checkbox" id="save-summary"> Save summary on this device</label><div class="actions"><button class="button">Analyze message</button><button class="button secondary" type="reset">Clear</button><button class="button secondary" id="load-example" type="button">Load example</button></div></form></section><section class="card results" id="result" aria-live="polite"><h2>Assessment</h2><p>Your findings will appear here after analysis.</p></section></div>
+    <footer>CyberShield · Browser-based phishing triage</footer>
+  </main>
+</body>
+</html>

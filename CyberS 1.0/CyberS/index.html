@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Private, explainable phishing triage and defensive security tools.">
+  <title>CyberShield | Investigate with evidence</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="product.css">
+  <script src="security.js" defer></script>
+  <script src="landing.js" defer></script>
+</head>
+<body class="landing">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="public-nav">
+    <a class="public-brand" href="index.html"><img src="favicon.svg" width="34" height="34" alt="">CyberShield</a>
+    <nav aria-label="Primary"><a href="#demo">Live demo</a><a href="#faq">FAQ</a></nav>
+    <a class="primary" href="dashboard.html">Open workspace</a>
+  </header>
+  <main id="main">
+    <section class="public-hero">
+      <div>
+        <p class="kicker">PRIVATE SECURITY WORKSPACE</p>
+        <h1>Investigate suspicious messages with evidence.</h1>
+        <p>Trace the signals behind suspicious emails and links, decide what to do next, and document your findings in one workspace.</p>
+        <div class="public-actions"><a class="primary" href="dashboard.html">Open workspace</a><a class="outline" href="#demo">Try a sample</a></div>
+      </div>
+      <div class="shield-stage" aria-hidden="true">
+        <canvas id="network-field" width="420" height="420"></canvas>
+        <img class="signature-shield" src="shield.svg" width="360" height="360" alt="">
+      </div>
+    </section>
+    <section class="public-section" aria-labelledby="features-title">
+      <h2 id="features-title">From suspicious message to next step</h2>
+      <p>3 investigation workflows · 10 local utilities · 12 defensive lessons</p>
+      <div class="public-grid">
+        <article class="public-card"><h3>Explainable evidence</h3><p>See the weight behind each indicator, from credential requests to sender inconsistencies.</p><a href="analyzer.html">Phishing scanner</a></article>
+        <article class="public-card"><h3>Optional local AI</h3><p>Ask follow-up questions with a browser model or a local Ollama installation.</p><a href="assistant.html#ai-suggestion">Try a practice prompt</a></article>
+        <article class="public-card"><h3>Practical response</h3><p>Use guided checklists, log redacted assessments, and export summaries for review.</p><a href="response.html">Response guide</a></article>
+      </div>
+    </section>
+    <section class="public-section" aria-labelledby="compare-title">
+      <h2 id="compare-title">Choose where analysis runs</h2>
+      <div class="public-table" tabindex="0" role="region" aria-label="Analysis modes">
+        <table><thead><tr><th scope="col">Mode</th><th scope="col">Best for</th><th scope="col">Setup</th></tr></thead>
+        <tbody><tr><th scope="row">Rule-based scanner</th><td>Find scored indicators and generate redacted reports</td><td>Open the workspace</td></tr>
+        <tr><th scope="row">Browser AI</th><td>Explain evidence and answer follow-up questions locally</td><td>WebGPU and a model download</td></tr>
+        <tr><th scope="row">Ollama</th><td>Use a model installed on your computer</td><td>Local Ollama service</td></tr>
+        <tr><th scope="row">OpenAI</th><td>Ask a configured cloud model for an explanation</td><td>Local proxy, API credentials, and consent</td></tr></tbody></table>
+      </div>
+    </section>
+    <section class="public-section demo-grid" aria-labelledby="demo-title">
+      <div><p class="kicker">LIVE RULE-BASED DEMO</p><h2 id="demo-title">See what the scanner picks up</h2><p>Choose a synthetic sample or edit it. The same detection engine runs here and in the workspace.</p></div>
+      <form class="public-card" id="demo">
+        <label for="demo-sample">Practice sample</label>
+        <select id="demo-sample"><option value="account">Account suspension</option><option value="payment">Payment change</option><option value="routine">Routine update</option></select>
+        <label for="demo-message">Message</label><textarea id="demo-message" rows="4" maxlength="10000" required></textarea>
+        <button class="primary">Analyze sample</button>
+        <div id="demo-result" role="status"></div>
+      </form>
+    </section>
+    <section class="public-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <details><summary>Where does analysis run?</summary><p>Scanners run in your browser. Browser AI downloads model files when requested. Ollama sends chat text to a local service you configure.</p></details>
+      <details><summary>What does a risk score mean?</summary><p>It summarizes evidence found in the input. A score of zero means no scored indicators were found. Verify unexpected requests independently.</p></details>
+      <details><summary>Can I keep or share a report?</summary><p>Save a scan summary to keep it on this device, or export a redacted assessment for review.</p></details>
+    </section>
+  </main>
+  <footer class="public-footer"><a class="public-brand" href="index.html">CyberShield</a><a href="methodology.html">Detection methodology</a><a href="settings.html">Privacy settings</a></footer>
+</body>
+</html>

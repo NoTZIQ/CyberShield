@@ -1,0 +1,56 @@
+:root { --bg:#edf3fc; --panel:#fff; --raised:#f1f5fb; --edge:#cedaeb; --ink:#101827; --muted:#4a5d76; --accent:#1d4ed8; --accent-text:#1743aa; --sidebar:#101827; --shadow:0 14px 35px #24465d0b; }
+:root[data-theme="dark"] { --bg:#060b14; --panel:#101827; --raised:#172238; --edge:#2a3a55; --ink:#f1f5f9; --muted:#adbed5; --accent:#8dbbff; --accent-text:#a5cbff; --shadow:0 12px 30px #0004; }
+body { font-family:Inter,"Segoe UI",system-ui,sans-serif; }
+.sidebar { border-color:#293b55; }
+.brand small,.nav-label,.sidebar-status { color:#acbed5; }
+nav a span { color:#a3caff; }
+nav a:hover,nav a[aria-current] { background:#1c2f4d; }
+nav a[aria-current] { box-shadow:inset 3px 0 #22d3ee; }
+.hero { border-color:#375378; background:radial-gradient(ellipse at 84% 38%,#224b83,transparent 50%),linear-gradient(125deg,#0e1f35,#142751 68%,#231c43); }
+.hero h1 { color:#f1f5f9; max-width:18ch; }
+.hero p { color:#c6d8ef; }
+.hero .eyebrow { color:#a7e9fc; }
+.hero .button { background:#a4d1ff; color:#091527; }
+.hero .secondary { background:#172940; color:#f1f5f9; border-color:#607da4; }
+.hero-art img { width:clamp(9rem,17vw,15rem); max-width:none; filter:drop-shadow(0 10px 22px #0006); }
+.orbit { border-color:#abcefa4d; }
+.card,.metrics div { border-radius:.75rem; }
+.product-kicker { font-size:.8rem; letter-spacing:.12em; color:var(--accent-text); font-weight:750; margin-bottom:.45rem; }
+.text-link,.ai-panel .actions a { color:var(--accent-text); text-decoration:underline; text-underline-offset:.18rem; }
+.assistant-launch { position:fixed; right:1.25rem; bottom:1rem; z-index:3; box-shadow:0 12px 22px #0003; }
+.toast { bottom:4.25rem; }
+.secondary-section { margin-top:1rem; }
+.secondary-section .actions { margin-top:.65rem; }
+.import-settings { display:block; margin-top:1rem; }
+.lesson-list { display:grid; gap:.5rem; }
+.lesson-list .button { justify-content:flex-start; text-align:start; }
+#lesson-content h3 { margin-top:.85rem; }
+.tool-output { white-space:pre-wrap; overflow-wrap:anywhere; min-height:8rem; background:var(--raised); border-radius:.55rem; padding:1rem; }
+#tool-form .button { margin-top:.65rem; }
+.comparison-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; margin-top:.55rem; }
+.comparison-grid > p { grid-column:1/-1; }
+.comparison-item { padding:.75rem; background:var(--raised); border:1px solid var(--edge); border-radius:.55rem; }
+#activity-title { flex:none; }
+#dashboard-charts ul { max-height:12rem; overflow:auto; }
+:root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after { animation:none !important; transition:none !important; }
+@media(max-width:39rem){ .assistant-launch { right:.75rem; bottom:.75rem; } .section-heading { flex-wrap:wrap; } .comparison-grid { grid-template-columns:1fr; } main { padding-bottom:4rem; } }
+@media print { .assistant-launch { display:none !important; } }
+
+.evidence-item { margin-top:.6rem; padding:.55rem .65rem; border:1px solid var(--edge); background:var(--raised); border-radius:.45rem; }
+.activity-line { width:100%; margin-top:.65rem; min-height:5rem; background:var(--raised); border:1px solid var(--edge); border-radius:.45rem; }
+.activity-line polyline { fill:none; stroke:var(--accent-text); stroke-width:2.5; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-linejoin:round; }
+.chart .ai-handoff { margin-top:.7rem; }
+main { padding-bottom:4rem; }
+@media print { main { padding-bottom:0; } }
+
+[data-icon] svg { display:block; width:1.1rem; height:1.1rem; margin-inline:auto; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+
+.drill { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:1rem; align-items:center; }
+.drill [aria-pressed="true"] { border-color:var(--accent-text); color:var(--accent-text); }
+.drill-map { width:100%; color:var(--accent-text); background:var(--raised); border:1px solid var(--edge); border-radius:.6rem; }
+.map-grid { stroke:var(--edge); stroke-width:1; }
+.map-contours { fill:var(--panel); stroke:var(--accent-text); stroke-width:1; opacity:.65; }
+.map-route { fill:none; stroke:currentColor; stroke-width:2; stroke-dasharray:4 6; }
+.map-pins { fill:var(--panel); stroke:var(--accent-text); stroke-width:2; }
+@media(max-width:56rem) { .drill { grid-template-columns:1fr; } }
+.drill[data-region="0"] .map-pins circle:nth-child(1), .drill[data-region="1"] .map-pins circle:nth-child(2), .drill[data-region="2"] .map-pins circle:nth-child(3) { fill:var(--accent); }

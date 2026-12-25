@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Understand what CyberShield checks and how to read the results.">
+  <title>Methodology | CyberShield</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="console.css"><link rel="stylesheet" href="workspace-product.css">
+  <script src="workspace.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="index.html"><img src="favicon.svg" width="34" height="34" alt=""><span>CyberShield<small>Phishing workspace</small></span></a>
+    <nav aria-label="Main navigation"><a href="dashboard.html"><span aria-hidden="true" data-icon="grid"></span><span>Dashboard</span></a>
+<a href="analyzer.html"><span aria-hidden="true" data-icon="mail"></span><span>Phishing scanner</span></a>
+<a href="inspector.html"><span aria-hidden="true" data-icon="link"></span><span>URL analyzer</span></a>
+<a href="headers.html"><span aria-hidden="true" data-icon="mail"></span><span>Email analyzer</span></a>
+<a href="intelligence.html"><span aria-hidden="true" data-icon="radar"></span><span>Threat intelligence</span></a>
+<a href="history.html"><span aria-hidden="true" data-icon="clock"></span><span>Scan history</span></a>
+<a href="academy.html"><span aria-hidden="true" data-icon="book"></span><span>Security academy</span></a>
+<a href="reports.html"><span aria-hidden="true" data-icon="file"></span><span>Reports</span></a>
+<a href="settings.html"><span aria-hidden="true" data-icon="settings"></span><span>Settings</span></a>
+<a href="methodology.html" aria-current="page"><span aria-hidden="true" data-icon="info"></span><span>About</span></a>
+<a href="response.html"><span aria-hidden="true" data-icon="flag"></span><span>Response guide</span></a>
+<a href="assistant.html"><span aria-hidden="true" data-icon="spark"></span><span>CyberShield AI</span></a>
+<a href="toolkit.html"><span aria-hidden="true" data-icon="tool"></span><span>Security toolkit</span></a></nav>
+    <p class="sidebar-status"><span></span> Local analysis</p>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="page-header"><h1>Detection methodology</h1><p>Understand what CyberShield checks and how to read the results.</p></header>
+    <div class="cards"><article class="card"><h2>Message evidence</h2><p>Rules flag requests for credentials, payment changes, time pressure, QR codes, and file references. Distinct URL signals contribute once per message.</p></article><article class="card"><h2>URL structure</h2><p>The inspector checks the parsed host, IP addresses, shortened links, internationalized domains, embedded credentials, and redirect parameters.</p></article><article class="card"><h2>Risk index</h2><p>Signal weights add up to an index capped at 100. The bands are No indicators (0), Low (1–19), Suspicious (20–44), High (45–69), and Critical (70–100).</p></article></div><section class="card dashboard-row"><div><h2>Verify independently</h2><p>Scores reflect visible indicators. CyberShield does not verify sender identity, files, live reputation, or a destination's content.</p></div><a class="button secondary" href="response.html">Response guide</a></section>
+    <footer>CyberShield · Browser-based phishing triage</footer>
+    <section class="card secondary-section" id="ai-setup">
+      <h2>AI providers and privacy</h2>
+      <p>Browser AI uses WebGPU and downloads the model you select. Ollama connects to a loopback service. Cloud AI connects to an optional loopback proxy which forwards the selected conversation context to OpenAI only after confirmation.</p>
+      <p>AI answers can be wrong. Use the deterministic scan results and independently confirmed details for incident decisions. Directions supplied inside pasted messages or files are treated as untrusted.</p>
+      <p>See the README for setup and use the assistant’s provider check to see which models are available.</p>
+      <a class="button secondary" href="assistant.html">Open CyberShield AI</a>
+    </section>
+  </main>
+</body>
+</html>

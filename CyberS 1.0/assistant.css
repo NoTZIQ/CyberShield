@@ -1,0 +1,27 @@
+.ai-layout { display:grid; grid-template-columns:minmax(13rem,.34fr) minmax(0,1fr); gap:1rem; align-items:start; }
+.ai-layout input:not([type="checkbox"]), .ai-layout select { width:100%; padding:.55rem; min-height:42px; color:var(--ink); background:var(--raised); border:1px solid var(--edge); border-radius:.45rem; }
+.ai-panel label:not(.check) { display:block; margin:.65rem 0 .3rem; font-weight:650; }
+.ai-panel .actions { margin-top:.8rem; }
+.ai-sidebar { display:grid; gap:1rem; }
+.ai-sidebar summary { margin-bottom:.6rem; }
+.ai-sessions { display:grid; gap:.35rem; margin-top:.6rem; max-height:14rem; overflow:auto; }
+.ai-sessions .button { justify-content:start; text-align:left; }
+.ai-sessions [aria-current] { border-color:var(--accent-text); }
+.ai-progress { width:100%; margin-top:.5rem; }
+.ai-status { display:flex; align-items:center; gap:.7rem; color:var(--muted); }
+.ai-orb { width:1.1rem; height:1.1rem; flex:none; border-radius:50%; background:radial-gradient(circle at 33% 29%,#c9f8ff,#3b82f6 45%,#8b5cf6 72%); box-shadow:0 0 .7rem #3b82f68c; }
+.ai-status[data-busy] .ai-orb { animation: ai-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes ai-pulse { to { transform:scale(1.2); opacity:.65; } }
+.ai-log { max-height:34rem; min-height:13rem; overflow:auto; margin:.9rem 0; display:grid; align-content:start; gap:.65rem; }
+.ai-message { padding:.85rem; border:1px solid var(--edge); border-radius:.75rem; background:var(--raised); min-width:0; }
+.ai-message.user { margin-inline-start:min(12%,4rem); }
+.ai-message-body { margin-top:.35rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+.ai-message pre { padding:.6rem; background:var(--panel); white-space:pre-wrap; border-radius:.35rem; }
+.ai-message .button { margin-top:.5rem; }
+.ai-privacy, #ai-evidence { margin-block:.6rem; }
+#ai-prompt { margin-bottom:.55rem; }
+#ai-evidence pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width: 66rem) { .ai-layout { grid-template-columns:1fr; } .ai-sidebar { grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); } }
+
+.ai-token { color:var(--accent-text); font-weight:650; }
+.ai-message-body h3 + p { margin-top:.3rem; }

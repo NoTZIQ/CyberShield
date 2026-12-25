@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Triage suspicious messages, inspect destinations, and decide what to do next.">
+  <title>Operations dashboard | CyberShield</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="console.css"><link rel="stylesheet" href="workspace-product.css">
+  <script src="security.js" defer></script>
+  <script src="workspace.js" defer></script><script src="app.js" defer></script><script src="operations.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="index.html"><img src="favicon.svg" width="34" height="34" alt=""><span>CyberShield<small>Phishing workspace</small></span></a>
+    <nav aria-label="Main navigation"><a href="dashboard.html" aria-current="page"><span aria-hidden="true" data-icon="grid"></span><span>Dashboard</span></a>
+<a href="analyzer.html"><span aria-hidden="true" data-icon="mail"></span><span>Phishing scanner</span></a>
+<a href="inspector.html"><span aria-hidden="true" data-icon="link"></span><span>URL analyzer</span></a>
+<a href="headers.html"><span aria-hidden="true" data-icon="mail"></span><span>Email analyzer</span></a>
+<a href="intelligence.html"><span aria-hidden="true" data-icon="radar"></span><span>Threat intelligence</span></a>
+<a href="history.html"><span aria-hidden="true" data-icon="clock"></span><span>Scan history</span></a>
+<a href="academy.html"><span aria-hidden="true" data-icon="book"></span><span>Security academy</span></a>
+<a href="reports.html"><span aria-hidden="true" data-icon="file"></span><span>Reports</span></a>
+<a href="settings.html"><span aria-hidden="true" data-icon="settings"></span><span>Settings</span></a>
+<a href="methodology.html"><span aria-hidden="true" data-icon="info"></span><span>About</span></a>
+<a href="response.html"><span aria-hidden="true" data-icon="flag"></span><span>Response guide</span></a>
+<a href="assistant.html"><span aria-hidden="true" data-icon="spark"></span><span>CyberShield AI</span></a>
+<a href="toolkit.html"><span aria-hidden="true" data-icon="tool"></span><span>Security toolkit</span></a></nav>
+    <p class="sidebar-status"><span></span> Local analysis</p>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">SECURITY OPERATIONS</p>
+        <h1>Operations dashboard</h1>
+        <p>Review the evidence behind a message, link, or email header before deciding how to respond.</p>
+        <div class="actions"><a class="button" href="analyzer.html">Analyze a message</a><a class="button secondary" href="assistant.html">Open CyberShield AI</a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="orbit"></div><img src="shield.svg" alt="" width="140" height="140"></div>
+    </header>
+    <section aria-labelledby="tools-title">
+      <h2 class="section-title" id="tools-title">Investigation tools</h2>
+      <div class="cards">
+        <a class="card tool" href="analyzer.html"><span class="tile" aria-hidden="true" data-icon="mail"></span><h3>Message analysis</h3><p>Find pressure tactics, credential requests, and suspicious destinations.</p></a>
+        <a class="card tool" href="inspector.html"><span class="tile" aria-hidden="true" data-icon="link"></span><h3>URL inspection</h3><p>Review the actual host and rank up to 20 addresses for follow-up.</p></a>
+        <a class="card tool" href="headers.html"><span class="tile" aria-hidden="true" data-icon="file"></span><h3>Email header review</h3><p>Compare sender domains and read reported authentication results.</p></a>
+      </div>
+    </section>
+    <section class="operations" aria-labelledby="activity-title">
+      <div class="section-heading"><h2 id="activity-title">Local activity</h2><div class="actions"><label for="dashboard-range">Activity window</label><select id="dashboard-range"><option value="7">7 days</option><option value="14">14 days</option></select><a href="history.html">View history</a></div></div>
+      <details id="dashboard-widgets" class="evidence-item">
+        <summary>Dashboard widgets</summary>
+        <div class="actions"><label class="check"><input type="checkbox" value="risk" checked> Risk distribution</label><label class="check"><input type="checkbox" value="activity" checked> Scan activity</label><label class="check"><input type="checkbox" value="recent" checked> Recent scans</label></div>
+      </details>
+      <dl class="metrics" id="dashboard-metrics" hidden>
+        <div><dt>Saved assessments</dt><dd id="metric-total">0</dd></div>
+        <div><dt>High or critical</dt><dd id="metric-elevated">0</dd></div>
+        <div><dt>Latest assessment</dt><dd id="metric-latest"></dd></div>
+      </dl>
+      <div class="cards charts" id="dashboard-charts"></div>
+      <div class="card empty-state" id="overview-history"><h3>No saved assessments</h3><p>Choose “Save summary on this device” while scanning to see risk and activity trends here.</p></div>
+    </section>
+    <section class="card secondary-section drill" id="operations-drill" aria-labelledby="drill-title">
+      <div>
+        <p class="product-kicker">SIMULATION · TRAINING ONLY</p>
+        <h2 id="drill-title">Threat briefing exercise</h2>
+        <p>The regions are fictional exercise assignments. The map does not use viewer or scan locations.</p>
+        <div class="actions">
+          <button class="button secondary" type="button" aria-pressed="true">Americas</button>
+          <button class="button secondary" type="button" aria-pressed="false">Europe</button>
+          <button class="button secondary" type="button" aria-pressed="false">Asia-Pacific</button>
+        </div>
+        <div id="drill-detail" class="secondary-section" aria-live="polite"></div>
+      </div>
+      <svg class="drill-map" viewBox="0 0 420 220" aria-hidden="true">
+        <g class="map-grid"><path d="M0 55h420M0 110h420M0 165h420M70 0v220M140 0v220M210 0v220M280 0v220M350 0v220"/></g>
+        <g class="map-contours"><path d="m24 53 40-24 33 5 30 28-10 18-16 2-9 22 14 17-8 12-17-15-10-25-26-9-12-13zM112 126l16-12 29 20 8 18-17 46-16-10-5-28zM188 48l33-19 44 8 35-12 33 12 43 17-17 21-25 1-14 16-26-1-19 31-13-21-21-18-13 17-18-17-30-7zM188 101l26-7 24 18-13 42-17 12-11-24-13-20zM322 152l41-17 29 22-11 20-40-3z"/></g>
+        <path class="map-route" d="M88 79q59-71 122-11 65-45 115 15"/>
+        <g class="map-pins"><circle cx="88" cy="79" r="6"/><circle cx="210" cy="68" r="6"/><circle cx="325" cy="83" r="6"/></g>
+      </svg>
+    </section>
+
+    <footer>CyberShield · Browser-based phishing triage</footer>
+  </main>
+</body>
+</html>
